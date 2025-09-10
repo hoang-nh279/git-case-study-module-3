@@ -8,6 +8,8 @@
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
     <style>
         body {
             font-size: 0.9rem;
@@ -52,6 +54,7 @@
             font-weight: bold;
             color: #fff !important;
         }
+
     </style>
 </head>
 <body>
@@ -65,12 +68,6 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <c:if test="${sessionScope.role eq 'ADMIN'}">
-                    <li class="nav-item">
-                        <a class="nav-link" href="${pageContext.request.contextPath}/students?action=create">➕ Add
-                            Student</a>
-                    </li>
-                </c:if>
                 <li class="nav-item">
                     <a class="nav-link" href="${pageContext.request.contextPath}/login">🚪 Logout</a>
                 </li>
@@ -131,6 +128,16 @@
                             <i class="bi bi-arrow-clockwise"></i> Reset
                         </a>
                     </div>
+                    <!-- Add student -->
+                    <!-- Nút Add Student -->
+                    <c:if test="${sessionScope.role eq 'ADMIN'}">
+                        <div class="col-auto ms-auto">
+                            <a href="${pageContext.request.contextPath}/students?action=create" class="btn btn-success btn-sm">
+                                <i class="bi bi-person-plus-fill"></i> Add Student
+                            </a>
+                        </div>
+                    </c:if>
+
                 </form>
             </div>
         </div>
